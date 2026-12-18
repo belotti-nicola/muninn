@@ -6,7 +6,7 @@
 
 
 #define BUFFER_SIZE 1048
-#define PATTERN "<msg>"
+#define PATTERN "<msg,14>"
 
 int main()
 {

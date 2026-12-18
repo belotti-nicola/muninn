@@ -46,7 +46,7 @@ rm -rfv ../build/*
 cd ../build || exit 1
 
 cmake .. -DCMAKE_BUILD_TYPE="$BUILD_TYPE"
-make
+make -j
 
 CTEST_ARGS="--output-on-failure --stop-on-failure"
 if [ "$SKIP_STRESS" -eq 1 ]; then

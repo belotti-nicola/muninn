@@ -5,6 +5,12 @@
 #include "formatter_utility.h"
 #include <string.h>
 
+static inline size_t formatter_min_fun(size_t a, size_t b)
+{
+    if ( a <= b ) return a;
+    else          return b;
+}
+
 bool muninn_formatter_init(muninn_formatter_t *mf, const char* pattern, size_t pattern_size)
 {
     if ( mf == NULL || pattern == NULL || pattern_size == 0 ) return false;
@@ -33,110 +39,124 @@ bool muninn_formatter_expand(muninn_formatter_t *mf, muninn_message_t mm, char *
    
     for ( int i = 0 ; i < mf->tokens_size ; i++ )
     {
+        size_t len = 0;
         muninn_formatter_token_t token = mf->tokens[i];
         switch(token.type)
         {
             case M_TEXT:
             {
-                if ( bytes_counter + token.text_size > out_maximum_size )
+                len = token.text_size;
+
+                if ( bytes_counter + len > out_maximum_size )
                 {
                     return false;
                 }
 
-                memcpy(out,token.text,token.text_size);
-                bytes_counter += token.text_size ;
-                out += token.text_size;
+                memcpy(out,token.text,len);
+                bytes_counter += len ;
+                out           += len ;
                 break;
             }
             case M_FILE:
             {
-                if ( bytes_counter + mm.file_len > out_maximum_size )
+                len = formatter_min_fun(mm.file_len, token.text_size);
+
+                if ( bytes_counter + len > out_maximum_size )
                 {
                     return false;
                 }
 
-                memcpy(out,mm.file,mm.file_len);
-                bytes_counter += mm.file_len ;
-                out += mm.file_len;
+                memcpy(out,mm.file,len);
+                bytes_counter += len ;
+                out           += len ;
                 break;
             }
             case M_FUNCTION:
             {
-                if ( bytes_counter + mm.func_len > out_maximum_size )
+                len = formatter_min_fun(mm.func_len, token.text_size);
+
+                if ( bytes_counter + len> out_maximum_size )
                 {
                     return false;
                 }
                 
-                memcpy(out,mm.func,mm.func_len);
-                bytes_counter += mm.func_len ;
-                out += mm.func_len;
+                memcpy(out,mm.func,len);
+                bytes_counter += len ;
+                out           += len ;
                 break;
             }
             case M_LINE:
             {
+                size_t written_bytes   = 0;
                 size_t available_bytes = out_maximum_size - bytes_counter;
-                if ( n_format_uint32(out,available_bytes,10,mm.line) == false )
+                if ( format_uint32(out,available_bytes,mm.line,&written_bytes) == false )
                 {
                     return false;
                 }
-                bytes_counter += 10 ;
-                out += 10;
+                bytes_counter += written_bytes ;
+                out           += written_bytes;
                 break;
             }
             case M_MESSAGE:
             {
-                if ( bytes_counter + mm.msg_len > out_maximum_size )
+                len = formatter_min_fun(mm.msg_len,token.text_size);
+
+                if ( bytes_counter + len > out_maximum_size )
                 {
                     return false;
                 }
 
-                memcpy(out,mm.msg,mm.msg_len);
-                bytes_counter += mm.msg_len ;
-                out += mm.msg_len;
+                memcpy(out,mm.msg,len);
+                bytes_counter += len ;
+                out           += len;
                 break;
             }
             case M_PID:
             {
+                size_t written_bytes   = 0;
                 size_t available_bytes = out_maximum_size - bytes_counter;
-                if ( n_format_uint32(out,available_bytes,10,mm.pid) == false )
+                if ( format_uint32(out,available_bytes,mm.pid,&written_bytes) == false )
                 {
                     return false;
                 }
-                bytes_counter += 10 ;
-                out += 10;
+                bytes_counter += written_bytes;
+                out           += written_bytes;
                 break;
             }
             case M_SEVERITY:
             {
+                size_t written_bytes   = 0;
                 size_t available_bytes = out_maximum_size - bytes_counter;
-                if ( n_format_uint8(out,available_bytes,3,mm.severity) == false )
+                if ( format_uint8(out,available_bytes,mm.severity,&written_bytes) == false )
                 {
                     return false;
                 }
-                bytes_counter += 3 ;
-                out += 3;
+                bytes_counter += written_bytes;
+                out           += written_bytes;
                 break;
             }
             case M_THREAD_ID:
-            {               
+            {
+                size_t written_bytes   = 0;
                 size_t available_bytes = out_maximum_size - bytes_counter;
-                if ( n_format_uint64(out,available_bytes,20,mm.thread_id) == false )
+                if ( format_uint64(out,available_bytes,mm.thread_id,&written_bytes) == false )
                 {
                     return false;
                 }
-                bytes_counter += 20 ;
-                out += 20;
+                bytes_counter += written_bytes ;
+                out           += written_bytes;
                 break;
             }
             case M_TIMESTAMP:
             {
+                size_t written_bytes   = 0;
                 size_t available_bytes = out_maximum_size - bytes_counter;
-                if ( n_format_uint64(out,available_bytes,20,mm.timestamp) == false )
+                if ( format_uint64(out,available_bytes,mm.timestamp,&written_bytes) == false )
                 {
                     return false;
                 }
-                bytes_counter += 20 ;
-                out += 20;
+                bytes_counter += written_bytes ;
+                out           += written_bytes ;
                 break;
             }
             default: 

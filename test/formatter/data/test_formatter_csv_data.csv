@@ -1,6 +1,6 @@
 <ts>,
 12343,
-"               12343";
+"12343";
 <msg>,
 sas,
 sas;
@@ -13,7 +13,7 @@ sas;
 this_test_file.c,
 that_test_function,
 "Hello world! This is a sample example for the formatter!",
-"          1792353192a           123145678b      1003c123d    429496ethis_test_file.cFthat_test_functiongHello world! This is a sample example for the formatter!";
+"1792353192a123145678b1003c123d429496ethis_test_file.cFthat_test_functiongHello world! This is a sample example for the formatter!";
 <file>,
 "file.c",
 "file.c";

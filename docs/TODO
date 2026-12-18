@@ -1,5 +1,5 @@
 On going:
-- formatters with formats/n_bytes
+- formatters with formats/n_bytes => TOKEN_BY_LENGHT FIXED_TOKEN
 
 Architecture changes:
 - double buffering architecture
