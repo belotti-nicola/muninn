@@ -55,6 +55,7 @@ bool muninn_formatter_expand(muninn_formatter_t *mf, muninn_message_t mm, char *
                 memcpy(out,token.text,len);
                 bytes_counter += len ;
                 out           += len ;
+              
                 break;
             }
             case M_FILE:
@@ -75,7 +76,7 @@ bool muninn_formatter_expand(muninn_formatter_t *mf, muninn_message_t mm, char *
             {
                 len = formatter_min_fun(mm.func_len, token.text_size);
 
-                if ( bytes_counter + len> out_maximum_size )
+                if ( bytes_counter + len > out_maximum_size )
                 {
                     return false;
                 }
@@ -89,12 +90,21 @@ bool muninn_formatter_expand(muninn_formatter_t *mf, muninn_message_t mm, char *
             {
                 size_t written_bytes   = 0;
                 size_t available_bytes = out_maximum_size - bytes_counter;
-                if ( format_uint32(out,available_bytes,mm.line,&written_bytes) == false )
+                if ( format_uint32(out,available_bytes,mm.line,&written_bytes) == false ) return false;
+                
+                bytes_counter   += written_bytes ;
+                out             += written_bytes;
+                available_bytes -= written_bytes ;
+
+                if ( token.selector == NFORMAT && written_bytes < token.text_size )
                 {
-                    return false;
+                    size_t padding_size = token.text_size - written_bytes;
+                    if ( insert_padding(out,available_bytes,padding_size) == false ) break;
+
+                    bytes_counter += padding_size ;
+                    out           += padding_size ;
                 }
-                bytes_counter += written_bytes ;
-                out           += written_bytes;
+
                 break;
             }
             case M_MESSAGE:
@@ -151,12 +161,21 @@ bool muninn_formatter_expand(muninn_formatter_t *mf, muninn_message_t mm, char *
             {
                 size_t written_bytes   = 0;
                 size_t available_bytes = out_maximum_size - bytes_counter;
-                if ( format_uint64(out,available_bytes,mm.timestamp,&written_bytes) == false )
+                if ( format_uint64(out,available_bytes,mm.timestamp,&written_bytes) == false ) return false;
+                
+                bytes_counter   += written_bytes ;
+                out             += written_bytes ;
+                available_bytes -= written_bytes ;
+
+                if ( token.selector == NFORMAT && written_bytes < token.text_size )
                 {
-                    return false;
+                    size_t padding_size = token.text_size - written_bytes;
+                    if ( insert_padding(out,available_bytes,padding_size) == false ) break;
+
+                    bytes_counter += padding_size ;
+                    out           += padding_size ;
                 }
-                bytes_counter += written_bytes ;
-                out           += written_bytes ;
+
                 break;
             }
             default: 

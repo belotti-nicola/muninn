@@ -1,5 +1,6 @@
 On going:
 - formatters with formats/n_bytes => TOKEN_BY_LENGHT FIXED_TOKEN
+- LAZYFIT for formatter selector
 
 Architecture changes:
 - double buffering architecture

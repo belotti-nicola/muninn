@@ -23,3 +23,5 @@ bool fixed_format_uint8( char *out,size_t out_size,  uint8_t value);
 bool fixed_format_uint16(char *out,size_t out_size, uint16_t value);
 bool fixed_format_uint32(char *out,size_t out_size, uint32_t value);
 bool fixed_format_uint64(char *out,size_t out_size, uint64_t value);
+
+bool insert_padding(char *out, size_t out_size, size_t padding_size);

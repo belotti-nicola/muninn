@@ -92,21 +92,26 @@ bool parse_token(const char *string, size_t string_size, muninn_formatter_token_
     formatter_token_type_t token;
     if ( parse_token_string(&parser,&token) == false )    return false;
 
-    size_t token_size;
+    size_t     token_size;
+    selector_t selector;
     if ( *parser.p == ',' )
     {
         if ( parse_separator(&parser) == false ) return false;
 
         if ( parse_token_size(&parser,&token_size) == false ) return false;
 
+        selector = NFORMAT;
+
     }
     else
     {
-        token_size = 1024;//todo
+        token_size = 1024; // todo
+        selector   = LEASTFITTING;
     }
     
     out->type      = token;
     out->text_size = token_size;
+    out->selector  = selector;
 
     return true;
 }

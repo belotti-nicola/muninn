@@ -178,3 +178,12 @@ bool fixed_format_uint64(char *out,size_t out_size, uint64_t value)
 
     return true;
 }
+
+bool insert_padding(char *out, size_t out_size, size_t padding_size)
+{
+    if ( out_size < padding_size ) return false;
+
+    memset( out, ' ' , padding_size );
+
+    return true;
+}

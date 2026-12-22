@@ -6,7 +6,7 @@
 
 #define SIZE 200
 
-#define PATTERN   "[<file>:<line>:<sev>]<msg>"
+#define PATTERN   "[<file>:<line,2>:<sev,3>]<msg>"
 
 #include "test_utils.h"
 

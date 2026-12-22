@@ -1,10 +1,19 @@
-<ts>,
-12343,
-"12343";
+"<line,10>",
+13,
+"13        ";
+"<line,2>",
+13,
+"13";
+"<ts,10>",
+12345,
+"12345     ";
 <msg>,
 sas,
 sas;
-<ts>a<tid>b<line>c<sev>d<pid>e<file>F<fun>g<msg>,
+"<ts>",
+1,
+"1";
+"<ts>a<tid,8>b<line,4>c<sev,3>d<pid>e<file>F<fun>g<msg>",
 1792353192,
 123145678,
 1003,
@@ -14,6 +23,3 @@ this_test_file.c,
 that_test_function,
 "Hello world! This is a sample example for the formatter!",
 "1792353192a123145678b1003c123d429496ethis_test_file.cFthat_test_functiongHello world! This is a sample example for the formatter!";
-<file>,
-"file.c",
-"file.c";
