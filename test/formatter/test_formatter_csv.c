@@ -150,6 +150,7 @@ int main()
             }
         }       
 
+        TEST_INFO("Iteration %ld is ok",iteration);
         iteration += 1;
     }
 

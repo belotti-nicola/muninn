@@ -60,16 +60,37 @@ bool muninn_formatter_expand(muninn_formatter_t *mf, muninn_message_t mm, char *
             }
             case M_FILE:
             {
-                len = formatter_min_fun(mm.file_len, token.text_size);
+                size_t available_bytes = out_maximum_size - bytes_counter;
 
-                if ( bytes_counter + len > out_maximum_size )
+                char *file; size_t file_len;
+                char *last_slash =  strrchr(mm.file,'/');
+                if (  last_slash == NULL )
                 {
-                    return false;
+                    file     = mm.file;
+                    file_len = mm.file_len; 
                 }
+                else
+                {
+                    file     = last_slash + 1 ;
+                    file_len = (size_t)( (char *)mm.file + mm.file_len - last_slash  - 1); 
+                }
+                len = formatter_min_fun(file_len, token.text_size);
 
-                memcpy(out,mm.file,len);
-                bytes_counter += len ;
-                out           += len ;
+                if ( available_bytes < len ) return false;
+
+                memcpy(out,file,file_len);
+                
+                bytes_counter   += len ;
+                out             += len ;
+                
+                if ( token.selector == NFORMAT && len < token.text_size )
+                {
+                    size_t padding_size = token.text_size - len;
+                    if ( insert_padding(out,available_bytes,padding_size) == false ) break;
+
+                    bytes_counter += padding_size ;
+                    out           += padding_size ;
+                }
                 break;
             }
             case M_FUNCTION:

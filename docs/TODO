@@ -31,3 +31,6 @@ Pretty developments:
 Major issues:
 
 - we have still the BUFFEROVERFLOW PROBLEM somewhere
+
+Known issues:
+    - file name : if last char is '/' => UB

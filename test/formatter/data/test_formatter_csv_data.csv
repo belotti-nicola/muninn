@@ -1,3 +1,9 @@
+"<file,10>",
+/some/path/to/file.c,
+"file.c    ";
+"<file>",
+/some/path/to/file.c,
+"file.c";
 "<line,10>",
 13,
 "13        ";
